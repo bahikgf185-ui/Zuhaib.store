@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060913">
+  <title>ZUHAIB STORE — Pro Apps & Premium Subscriptions</title>
+  <meta name="description" content="Browse premium apps and subscriptions from ZUHAIB STORE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #edf3ff;
+      background: #060913;
+      font-family: Inter, "Noto Sans Arabic", sans-serif;
+      overflow-x: hidden;
+    }
+    .urdu { font-family: "Noto Sans Arabic", Inter, sans-serif; }
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: -2;
+      background-image:
+        linear-gradient(rgba(116, 148, 195, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(116, 148, 195, .045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    }
+    .glow {
+      position: fixed; width: 36rem; height: 36rem; border-radius: 999px;
+      filter: blur(110px); opacity: .13; z-index: -3; pointer-events: none;
+    }
+    .glow.cyan { background: #00d9ff; left: -14rem; top: 4rem; }
+    .glow.purple { background: #843dff; right: -17rem; top: 18rem; }
+    .glow.green { background: #00e697; left: 38%; bottom: -24rem; opacity: .08; }
+    #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .glass {
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      border: 1px solid rgba(185,210,255,.12);
+      box-shadow: 0 20px 70px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.045);
+      backdrop-filter: blur(18px);
+    }
+    .nav-glass { background: rgba(6,9,19,.76); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(185,210,255,.1); }
+    .logo-mark { background: linear-gradient(135deg,#28e8ff,#7661ff 55%,#bd58ff); box-shadow: 0 0 28px #2adfff55; }
+    .hero-title {
+      background: linear-gradient(180deg,#fff 12%,#b4d4ff 48%,#35e5ff 76%,#a77aff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 8px 26px rgba(26,193,255,.18));
+      text-shadow: 0 0 48px rgba(70,189,255,.08);
+      letter-spacing: -.075em;
+    }
+    .gradient-text { background: linear-gradient(90deg,#5eeaff,#b59aff,#78f3d0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .btn-primary { background: linear-gradient(100deg,#12bddb,#7165f7); box-shadow: 0 10px 35px rgba(52,177,255,.2); }
+    .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .product-card { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .product-card:hover { transform: translateY(-5px); border-color: rgba(91,218,255,.35); box-shadow: 0 18px 50px rgba(0,0,0,.32), 0 0 35px rgba(60,191,255,.07); }
+    .product-image { background: radial-gradient(circle at 50% 15%,rgba(65,180,255,.18),transparent 65%),#0c1220; }
+    .modal-backdrop { background: rgba(1,4,12,.78); backdrop-filter: blur(10px); }
+    .input {
+      width: 100%; border-radius: 12px; border: 1px solid rgba(174,200,245,.15);
+      background: rgba(4,8,17,.7); color: #eef4ff; padding: 12px 14px; outline: none;
+    }
+    .input:focus { border-color: rgba(57,218,255,.6); box-shadow: 0 0 0 3px rgba(57,218,255,.1); }
+    .toast { animation: toast-in .25s ease-out; }
+    @keyframes toast-in { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:translateY(0) } }
+    .badge-float { animation: float 5s ease-in-out infinite; }
+    .badge-float.delay { animation-delay: -2.5s; }
+    @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-8px) } }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div><div class="glow cyan"></div><div class="glow purple"></div><div class="glow green"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="nav-glass sticky top-0 z-40">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="#" class="flex shrink-0 items-center gap-3" aria-label="ZUHAIB STORE home">
+        <span class="logo-mark flex h-10 w-10 items-center justify-center rounded-xl text-lg font-black text-white">Z</span>
+        <span class="text-sm font-extrabold tracking-[.12em] sm:text-base">ZUHAIB <span class="text-cyan-300">STORE</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
+        <a class="transition hover:text-white" href="#">Home</a>
+        <a class="transition hover:text-white" href="#catalog">All Apps</a>
+        <a class="transition hover:text-white" href="#catalog">Pricing</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="adminToggle" class="glass flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-slate-200 hover:border-cyan-300/40" title="Admin login">
+          <i data-lucide="lock-keyhole" class="h-4 w-4"></i><span class="hidden sm:inline">Admin</span>
+        </button>
+        <a id="headerOrder" target="_blank" rel="noopener noreferrer" class="btn-primary flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-white transition sm:px-4" href="#">
+          <i data-lucide="message-circle" class="h-4 w-4"></i><span>Order WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative mx-auto flex min-h-[660px] max-w-7xl flex-col items-center justify-center px-4 pb-24 pt-24 text-center sm:px-6">
+      <div class="badge-float glass absolute left-[4%] top-32 hidden items-center gap-2 rounded-2xl px-4 py-3 text-xs text-slate-200 sm:flex">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+        Trusted service
+      </div>
+      <div class="badge-float delay glass absolute right-[4%] top-48 hidden items-center gap-2 rounded-2xl px-4 py-3 text-xs text-slate-200 sm:flex">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-400/10 text-purple-300"><i data-lucide="zap" class="h-4 w-4"></i></span>
+        Premium access
+      </div>
+      <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[.19em] text-cyan-200">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-300"></span> Your premium digital hub
+      </div>
+      <h1 class="hero-title text-7xl font-black leading-[.9] sm:text-8xl md:text-[9.5rem]">ZUHAIB</h1>
+      <p class="mt-7 text-xs font-bold tracking-[.24em] text-slate-300 sm:text-sm">PRO APPS &amp; PREMIUM SUBSCRIPTIONS</p>
+      <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">Discover the digital tools and subscriptions you love, all in one place.</p>
+      <a href="#catalog" class="btn-primary mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-xs font-extrabold tracking-wide text-white transition">
+        BROWSE 40+ PREMIUM SERVICES <i data-lucide="arrow-down" class="h-4 w-4"></i>
+      </a>
+      <div class="mt-12 flex flex-wrap justify-center gap-3 text-xs text-slate-400">
+        <span class="glass rounded-full px-4 py-2"><i data-lucide="sparkles" class="mr-1 inline h-3.5 w-3.5 text-cyan-300"></i> Curated apps</span>
+        <span class="glass rounded-full px-4 py-2"><i data-lucide="message-circle" class="mr-1 inline h-3.5 w-3.5 text-emerald-300"></i> Simple ordering</span>
+        <span class="glass rounded-full px-4 py-2"><i data-lucide="globe-2" class="mr-1 inline h-3.5 w-3.5 text-purple-300"></i> Digital delivery</span>
+      </div>
+    </section>
+
+    <section id="catalog" class="mx-auto min-h-[500px] max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6">
+      <div class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p class="mb-2 text-xs font-bold uppercase tracking-[.22em] text-cyan-300">Explore collection</p>
+          <div class="flex items-center gap-3">
+            <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Premium <span class="gradient-text">Catalog</span></h2>
+            <span id="itemCount" class="rounded-full border border-white/10 bg-white/[.05] px-3 py-1 text-xs text-slate-300">0 items</span>
+          </div>
+        </div>
+        <label class="relative block w-full sm:max-w-xs">
+          <i data-lucide="search" class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+          <input id="searchInput" class="input pl-10" type="search" placeholder="Search apps and services…" aria-label="Search catalog">
+        </label>
+      </div>
+      <div id="adminBanner" class="mb-5 hidden items-center justify-between gap-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[.07] px-4 py-3 text-sm text-emerald-100">
+        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="h-4 w-4"></i> <span class="urdu" dir="rtl">ایڈمن موڈ فعال ہے</span> — Dashboard unlocked</span>
+        <button id="openDashboard" class="rounded-lg bg-emerald-300/15 px-3 py-1.5 text-xs font-bold hover:bg-emerald-300/25">Dashboard</button>
+      </div>
+      <div id="loadingState" class="glass flex min-h-52 items-center justify-center rounded-2xl text-sm text-slate-400">
+        <span class="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-cyan-300/30 border-t-cyan-300"></span> Loading catalog…
+      </div>
+      <div id="productGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div id="emptyState" class="glass hidden min-h-52 flex-col items-center justify-center rounded-2xl px-6 text-center">
+        <span class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[.05] text-slate-400"><i data-lucide="package-search" class="h-6 w-6"></i></span>
+        <p class="font-semibold text-slate-200">No apps found</p>
+        <p class="urdu mt-2 text-sm text-slate-400" dir="rtl">کوئی ایپ دستیاب نہیں۔ بعد میں دوبارہ دیکھیں۔</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[.07] px-4 py-8 text-center text-xs text-slate-500">
+    © <span id="year"></span> ZUHAIB STORE. All rights reserved.
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="fixed bottom-5 right-5 z-[80] flex max-w-sm flex-col gap-2"></div>
+
+  <script>
+    /*
+      Optional Firebase integration:
+      1) Add Firebase SDK imports/config to this file.
+      2) Replace the adapter methods below with Firebase Auth + Firestore operations.
+      3) Enforce admin authorization with Firestore Security Rules; never rely on this UI gate.
+      No Firebase config is included, so this page uses local in-memory state.
+    */
+    const FIREBASE_CONFIG = null;
+    const AUTHORIZED_ADMIN = "buisnesszuhaib@gmail.com";
+    const DEFAULT_PHONE = "923224829861";
+    const STORE_KEY = "zuhaib-store-demo-v1";
+
+    const firebaseHooks = {
+      enabled: Boolean(FIREBASE_CONFIG),
+      async load() { return null; },
+      async saveApps(_apps) {},
+      async savePhone(_phone) {},
+      async authenticate(_email, _password) { return false; }
+    };
+
+    const starterApps = [
+      { id:"a1", name:"Premium Video", price:"Contact for price", image:"", icon:"play", color:"from-rose-500/20 to-orange-400/10" },
+      { id:"a2", name:"Creative Suite", price:"Contact for price", image:"", icon:"palette", color:"from-purple-500/20 to-pink-400/10" },
+      { id:"a3", name:"Cloud Storage", price:"Contact for price", image:"", icon:"cloud", color:"from-sky-500/20 to-cyan-400/10" },
+      { id:"a4", name:"Music Plus", price:"Contact for price", image:"", icon:"headphones", color:"from-emerald-500/20 to-teal-400/10" }
+    ];
+
+    const saved = readStore();
+    let apps = saved.apps || starterApps;
+    let orderPhone = normalizePhone(saved.phone || DEFAULT_PHONE);
+    let isAdmin = false;
+    let imageData = "";
+
+    const $ = (s, root=document) => root.querySelector(s);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+
+    function readStore() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ apps, phone: orderPhone })); }
+      catch { toast("Local storage is unavailable in this browser.", "error"); }
+      if (firebaseHooks.enabled) {
+        firebaseHooks.saveApps(apps);
+        firebaseHooks.savePhone(orderPhone);
+      }
+    }
+    function normalizePhone(value) {
+      let digits = String(value || "").replace(/\D/g, "");
+      if (digits.startsWith("03") && digits.length === 11) digits = "92" + digits.slice(1);
+      if (digits.startsWith("0092")) digits = digits.slice(2);
+      return digits;
+    }
+    function waLink(message) {
+      return "https://wa.me/" + encodeURIComponent(orderPhone) + "?text=" + encodeURIComponent(message);
+    }
+    function orderText(app) {
+      return `السلام علیکم، میں ${app.name} آرڈر کرنا چاہتا/چاہتی ہوں۔ قیمت: ${app.price}`;
+    }
+    function toast(message, type="success") {
+      const node = document.createElement("div");
+      node.className = "toast glass flex items-center gap-3 rounded-xl px-4 py-3 text-sm shadow-xl";
+      const icon = type === "error" ? "circle-alert" : "circle-check";
+      const tint = type === "error" ? "text-rose-300" : "text-emerald-300";
+      node.innerHTML = `<i data-lucide="${icon}" class="h-4 w-4 ${tint}"></i><span>${escapeHTML(message)}</span>`;
+      $("#toastRoot").append(node);
+      lucide.createIcons();
+      setTimeout(() => node.remove(), 3400);
+    }
+    function render() {
+      const query = ($("#searchInput").value || "").trim().toLowerCase();
+      const list = apps.filter(app => `${app.name} ${app.price}`.toLowerCase().includes(query));
+      $("#itemCount").textContent = `${list.length} ${list.length === 1 ? "item" : "items"}`;
+      $("#loadingState").classList.add("hidden");
+      $("#productGrid").innerHTML = list.map(app => `
+        <article class="product-card glass overflow-hidden rounded-2xl">
+          <div class="product-image relative flex h-44 items-center justify-center overflow-hidden">
+            ${app.image
+              ? `<img src="${escapeHTML(app.image)}" alt="${escapeHTML(app.name)}" class="h-full w-full object-cover">`
+              : `<div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${escapeHTML(app.color || "from-cyan-500/20 to-purple-500/10")} text-cyan-200 ring-1 ring-white/10"><i data-lucide="${escapeHTML(app.icon || "box")}" class="h-9 w-9"></i></div>`}
+            <span class="absolute left-3 top-3 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-200">Premium</span>
+          </div>
+          <div class="p-4">
+            <h3 class="truncate text-base font-bold">${escapeHTML(app.name)}</h3>
+            <p class="mt-2 text-sm font-semibold text-cyan-200">${escapeHTML(app.price)}</p>
+            <a href="${waLink(orderText(app))}" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400/10 px-3 py-3 text-xs font-bold text-emerald-200 ring-1 ring-emerald-300/15 transition hover:bg-emerald-400/20">
+              <i data-lucide="message-circle" class="h-4 w-4"></i><span class="urdu" dir="rtl">WhatsApp پر آرڈر کریں</span>
+            </a>
+            ${isAdmin ? `<button data-delete="${escapeHTML(app.id)}" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-rose-400/[.07] px-3 py-2.5 text-xs font-semibold text-rose-200 ring-1 ring-rose-300/10 hover:bg-rose-400/15"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i><span class="urdu" dir="rtl">ڈیلیٹ کریں</span></button>` : ""}
+          </div>
+        </article>`).join("");
+      $("#emptyState").classList.toggle("hidden", list.length !== 0);
+      $("#emptyState").classList.toggle("flex", list.length === 0);
+      $("#adminBanner").classList.toggle("hidden", !isAdmin);
+      $("#adminBanner").classList.toggle("flex", isAdmin);
+      $("#headerOrder").href = waLink("السلام علیکم، مجھے آپ کی پریمیم سروسز کے بارے میں معلومات چاہیے۔");
+      lucide.createIcons();
+    }
+    function modal(content) {
+      $("#modalRoot").innerHTML = `<div class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto p-4" data-backdrop><section role="dialog" aria-modal="true" class="glass my-auto w-full max-w-md rounded-2xl p-5 sm:p-6">${content}</section></div>`;
+      lucide.createIcons();
+      $("#modalRoot").querySelector("[data-backdrop]").addEventListener("click", e => {
+        if (e.target.matches("[data-backdrop]")) closeModal();
+      });
+      $("#modalRoot").querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", closeModal));
+    }
+    function closeModal() { $("#modalRoot").innerHTML = ""; }
+    function showLogin() {
+      modal(`<div class="mb-5 flex items-start justify-between"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Restricted access</p><h2 class="mt-2 text-xl font-bold">Admin login</h2></div><button data-close class="rounded-lg p-2 text-slate-400 hover:bg-white/10" aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button></div>
+        <form id="loginForm" class="space-y-4">
+          <label class="block text-xs font-semibold text-slate-300">Authorized email<input class="input mt-2" name="email" type="email" required autocomplete="username" placeholder="admin@example.com"></label>
+          <label class="block text-xs font-semibold text-slate-300">Password<input class="input mt-2" name="password" type="password" required autocomplete="current-password" placeholder="Password"></label>
+          <p id="loginError" class="urdu hidden text-sm text-rose-300" dir="rtl">یہ ای میل ایڈمن کے لیے مجاز نہیں ہے۔</p>
+          <p class="text-xs leading-5 text-slate-500">Demo gate only. Connect Firebase Auth and server-enforced rules before using for real administration.</p>
+          <button class="btn-primary w-full rounded-xl px-4 py-3 text-sm font-bold">Unlock admin</button>
+        </form>`);
+      $("#loginForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const email = new FormData(e.currentTarget).get("email").trim().toLowerCase();
+        const password = new FormData(e.currentTarget).get("password");
+        const authorized = email === AUTHORIZED_ADMIN;
+        const authenticated = firebaseHooks.enabled ? await firebaseHooks.authenticate(email, password) : authorized;
+        if (!authorized) { $("#loginError").classList.remove("hidden"); return; }
+        if (!authenticated) { $("#loginError").textContent = "لاگ اِن کی معلومات درست نہیں ہیں۔"; $("#loginError").classList.remove("hidden"); return; }
+        isAdmin = true;
+        closeModal();
+        render();
+        toast("Admin mode is active.");
+        openDashboard();
+      });
+    }
+    function openDashboard() {
+      if (!isAdmin) return showLogin();
+      modal(`<div class="mb-5 flex items-start justify-between"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">Admin dashboard</p><h2 class="mt-2 text-xl font-bold">Manage your store</h2></div><button data-close class="rounded-lg p-2 text-slate-400 hover:bg-white/10" aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button></div>
+        <div class="max-h-[70vh] space-y-5 overflow-y-auto pr-1">
+          <form id="addForm" class="space-y-3 rounded-xl border border-white/10 bg-black/10 p-4">
+            <h3 class="text-sm font-bold">Add New App</h3>
+            <label class="block text-xs text-slate-400">Image file<input id="imageFile" class="mt-2 block w-full text-xs text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-300/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-cyan-200" type="file" accept="image/*"></label>
+            <img id="imagePreview" class="hidden max-h-36 w-full rounded-lg object-cover" alt="Image preview">
+            <input class="input" name="name" required maxlength="80" placeholder="App / package name">
+            <input class="input" name="price" required maxlength="50" placeholder="Price (e.g. Rs. 500)">
+            <button class="btn-primary w-full rounded-xl px-4 py-3 text-sm font-bold">Add app</button>
+          </form>
+          <form id="phoneForm" class="space-y-3 rounded-xl border border-white/10 bg-black/10 p-4">
+            <h3 class="text-sm font-bold">WhatsApp order number</h3>
+            <input id="phoneInput" class="input" inputmode="tel" value="${escapeHTML(orderPhone)}" placeholder="923224829861">
+            <button class="w-full rounded-xl border border-cyan-300/20 bg-cyan-300/[.07] px-4 py-3 text-sm font-bold text-cyan-100 hover:bg-cyan-300/[.12]">Save number</button>
+          </form>
+          <div class="rounded-xl border border-white/10 bg-black/10 p-4">
+            <h3 class="mb-3 text-sm font-bold">Manage Uploaded Apps</h3>
+            <div id="manageList" class="space-y-2"></div>
+          </div>
+          <button id="logoutBtn" class="w-full rounded-xl border border-rose-300/15 bg-rose-300/[.06] px-4 py-2.5 text-sm font-semibold text-rose-200">Lock admin mode</button>
+        </div>`);
+      const paintManageList = () => {
+        const target = $("#manageList");
+        if (!target) return;
+        target.innerHTML = apps.length ? apps.map(app => `<div class="flex items-center gap-3 rounded-lg bg-white/[.03] p-2">
+          ${app.image ? `<img src="${escapeHTML(app.image)}" alt="" class="h-10 w-10 rounded-lg object-cover">` : `<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-300/10 text-cyan-200"><i data-lucide="${escapeHTML(app.icon || "box")}" class="h-4 w-4"></i></div>`}
+          <div class="min-w-0 flex-1"><p class="truncate text-xs font-semibold">${escapeHTML(app.name)}</p><p class="text-[11px] text-slate-400">${escapeHTML(app.price)}</p></div>
+          <button data-manage-delete="${escapeHTML(app.id)}" class="urdu rounded-lg px-2 py-1.5 text-xs text-rose-200 hover:bg-rose-300/10" dir="rtl">ڈیلیٹ کریں</button>
+        </div>`).join("") : `<p class="text-xs text-slate-500">No apps uploaded yet.</p>`;
+        lucide.createIcons();
+      };
+      paintManageList();
+      $("#imageFile").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) { imageData = ""; return; }
+        if (!file.type.startsWith("image/")) { toast("Choose an image file.", "error"); e.target.value = ""; return; }
+        try {
+          imageData = await compressImage(file);
+          $("#imagePreview").src = imageData;
+          $("#imagePreview").classList.remove("hidden");
+        } catch { toast("Could not process that image.", "error"); }
+      });
+      $("#addForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const data = new FormData(e.currentTarget);
+        const name = String(data.get("name")).trim(), price = String(data.get("price")).trim();
+        apps.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name, price, image: imageData, icon: "box", color: "from-cyan-500/20 to-purple-500/10" });
+        persist(); imageData = ""; render(); closeModal(); toast("App added to the catalog.");
+      });
+      $("#phoneForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const value = normalizePhone($("#phoneInput").value);
+        if (value.length < 10 || value.length > 15) { toast("Enter a valid phone number.", "error"); return; }
+        orderPhone = value; persist(); render(); closeModal(); toast("WhatsApp number saved.");
+      });
+      $("#manageList").addEventListener("click", e => {
+        const button = e.target.closest("[data-manage-delete]");
+        if (!button || !isAdmin) return;
+        removeApp(button.dataset.manageDelete);
+        paintManageList();
+      });
+      $("#logoutBtn").addEventListener("click", () => { isAdmin = false; closeModal(); render(); toast("Admin mode locked."); });
+    }
+    function removeApp(id) {
+      if (!isAdmin) return;
+      apps = apps.filter(app => app.id !== id);
+      persist(); render(); toast("App deleted.");
+    }
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const max = 900, scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return reject(new Error("Canvas unavailable"));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", .78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("#searchInput").addEventListener("input", render);
+    $("#adminToggle").addEventListener("click", () => isAdmin ? openDashboard() : showLogin());
+    $("#openDashboard").addEventListener("click", openDashboard);
+    $("#productGrid").addEventListener("click", e => {
+      const button = e.target.closest("[data-delete]");
+      if (button) removeApp(button.dataset.delete);
+    });
+    $("#year").textContent = new Date().getFullYear();
+    render();
+
+    // Lightweight animated constellation background.
+    (() => {
+      const canvas = $("#stars"), ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let width, height, points = [];
+      const resize = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        width = canvas.width = innerWidth * dpr;
+        height = canvas.height = innerHeight * dpr;
+        canvas.style.width = innerWidth + "px";
+        canvas.style.height = innerHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        points = Array.from({ length: Math.min(75, Math.floor(innerWidth / 18)) }, () => ({
+          x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+          vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12,
+          r: Math.random() * 1.3 + .3
+        }));
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+          if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(158,211,255,.55)"; ctx.fill();
+          for (let j = i + 1; j < points.length; j++) {
+            const q = points[j], dx = p.x - q.x, dy = p.y - q.y, dist = Math.hypot(dx, dy);
+            if (dist < 115) {
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(104,175,245,${(1 - dist / 115) * .12})`; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      };
+      addEventListener("resize", resize, { passive: true });
+      resize(); draw();
+    })();
+  </script>
+</body>
+</html>
